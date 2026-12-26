@@ -13,18 +13,24 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # 1. Download the repository code into the runner
+      # Step 1: Checkout repository
       - name: Checkout the code
         uses: actions/checkout@v4
 
-      # 2. Install Ruff
-      - name: Install Linter
+      # Step 2: Set up Python
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # Step 3: Install Ruff
+      - name: Install Ruff
         run: pip install ruff
 
-      # 3. Check Python files for linting errors
-      - name: Run Linter
+      # Step 4: Check linting errors
+      - name: Run Ruff Linter
         run: ruff check .
 
-      # 4. Check Python code formatting
+      # Step 5: Check formatting
       - name: Check Formatting
         run: ruff format --check .
