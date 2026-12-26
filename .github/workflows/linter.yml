@@ -5,24 +5,26 @@ name: Auto Linter
 
 on:
   push:
-    #catches all the files which has '.py' extenstion
-    paths: "*.py"
+    paths:
+      - '**.py'
 
 jobs:
   code-linting:
     runs-on: ubuntu-latest
+
     steps:
-        #1.This step is automatically clone the code of the current branch into the runner
-      - name: Checkout/Clone the code
+      # 1. Download the repository code into the runner
+      - name: Checkout the code
         uses: actions/checkout@v4
 
-        #2.This step will install the linter tool
+      # 2. Install Ruff
       - name: Install Linter
         run: pip install ruff
 
-        #3.this step will checkout the files
-      - name: check the files for linting
+      # 3. Check Python files for linting errors
+      - name: Run Linter
         run: ruff check .
 
+      # 4. Check Python code formatting
       - name: Check Formatting
         run: ruff format --check .
