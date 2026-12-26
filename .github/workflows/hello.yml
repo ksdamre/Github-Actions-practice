@@ -1,0 +1,23 @@
+#Workflow
+name: Hello
+
+#on tells when the workflow should run
+on:
+  workflow_dispatch:
+#Jobs tells what the wotkflow should do,there can be one or more than one jobs,hence we write Jobs
+#Jobs is an object so needs indentation
+jobs:
+  #1st job(give indentation)
+  say-hello:
+    #create an Emphermeral Container with ubutu running
+    runs-on: ubuntu-latest
+    #That emphemeral container will have steps to execute, hence name those steps and use run : run has the command
+    steps:
+      - name: Say hello to Everyone
+        run: echo "Hello Dosto"
+
+#Steps
+#Should be inside the job
+
+#Actions
+#Should be inside the Steps
