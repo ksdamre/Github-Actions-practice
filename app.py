@@ -1,14 +1,7 @@
-from flask import Flask, render_template
+name="John"
+age=20
 
+def greet():
+    print("Hello",name)
 
-app = Flask(__name__)
-
-
-@app.route('/')
-def hello_world():
-    return render_template('index.html')
-
-
-@app.route('/health')
-def health():
-    return 'Server is up and running'
+greet()
