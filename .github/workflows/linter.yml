@@ -14,7 +14,7 @@ jobs:
     steps:
         #1.This step is automatically clone the code of the current branch into the runner
       - name: Checkout/Clone the code
-        uses: actions/checkout@v7
+        uses: actions/checkout@v4
 
         #2.This step will install the linter tool
       - name: Install Linter
