@@ -1,7 +1,9 @@
-name="John"
-age=20
+name = "John"
+age = 20
+
 
 def greet():
-    print("Hello",name)
+    print("Hello", name)
+
 
 greet()
